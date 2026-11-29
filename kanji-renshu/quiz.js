@@ -1,4 +1,5 @@
 // 漢字テストPDFを作る: node quiz.js <fontCssPath> <問題ファイル> <出力PDF>
+// 答えのページは ANSWERS=1 のときだけつける
 // 問題ファイルの書き方: [漢字|よみ] = 読みの問題、{よみ|漢字} = 書きの問題（1行1問、# はコメント）
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -47,7 +48,7 @@ types.forEach((t, pi) => {
 });
 
 const ansRows = t => parsed.filter(q => q.type === t).map(q => `<tr><td class="n">${q.no}</td><td>${esc(q.plain)}</td><td class="a">${esc(q.ans)}</td></tr>`).join('');
-pages.push(`<section class="page answers">
+if (process.env.ANSWERS) pages.push(`<section class="page answers">
   <header><div class="title">${esc(title)}　こたえ</div></header>
   <div class="cols">
     <div><h2>一、読み</h2><table>${ansRows('yomi')}</table></div>
@@ -60,7 +61,8 @@ ${fs.readFileSync(fontCss, 'utf8')}
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Klee One', 'IPAGothic', sans-serif; color: #222; }
-.page { width: 210mm; height: 297mm; padding: 11mm 15mm 0; page-break-after: always; position: relative; }
+.page { width: 210mm; height: 296.5mm; overflow: hidden; padding: 11mm 15mm 0; page-break-after: always; position: relative; }
+.page:last-child { page-break-after: auto; }
 header { height: 16mm; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 2mm; border-bottom: 0.4mm solid #333; white-space: nowrap; }
 .title { font-size: 14pt; font-weight: 600; }
 .meta { display: flex; gap: 5mm; font-size: 11pt; align-items: flex-end; }
@@ -78,7 +80,7 @@ header { height: 16mm; display: flex; justify-content: space-between; align-item
 .yomi::before { content: ''; position: absolute; right: 0.4mm; top: -0.6mm; bottom: -0.6mm; border-right: 0.5mm solid #222; }
 .abox { position: absolute; right: -8.6mm; top: -1mm; width: 8mm; }
 ruby.kaki { ruby-position: over; }
-.wbox { display: inline-block; width: 14mm; height: 14mm; border: 0.4mm solid #333; margin: 0.5mm 0; vertical-align: middle; }
+.wbox { display: inline-block; width: 17mm; height: 17mm; border: 0.4mm solid #333; margin: 0.5mm 0; vertical-align: middle; }
 ruby.kaki rt { font-size: 10pt; color: #333; letter-spacing: 0.1em; }
 .pg { position: absolute; bottom: 8mm; width: 180mm; text-align: center; font-size: 9pt; color: #777; }
 .answers .cols { display: flex; gap: 8mm; margin-top: 6mm; }
