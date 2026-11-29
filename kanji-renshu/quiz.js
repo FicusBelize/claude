@@ -62,9 +62,9 @@ ${fs.readFileSync(fontCss, 'utf8')}
 body { font-family: 'Klee One', 'IPAGothic', sans-serif; color: #222; }
 .page { width: 210mm; height: 297mm; padding: 11mm 15mm 0; page-break-after: always; position: relative; }
 header { height: 16mm; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 2mm; border-bottom: 0.4mm solid #333; white-space: nowrap; }
-.title { font-size: 15pt; font-weight: 600; }
+.title { font-size: 14pt; font-weight: 600; }
 .meta { display: flex; gap: 5mm; font-size: 11pt; align-items: flex-end; }
-.name { border-bottom: 0.3mm solid #444; width: 45mm; }
+.name { border-bottom: 0.3mm solid #444; width: 36mm; }
 .score i { display: inline-block; width: 13mm; height: 9mm; border: 0.4mm solid #444; border-radius: 2mm; vertical-align: bottom; margin-right: 1mm; }
 .tier { writing-mode: vertical-rl; height: 121mm; font-size: 16pt; line-height: 1; border-top: 0.3mm solid #999; }
 .tier + .tier { margin-top: 3mm; }
@@ -78,7 +78,7 @@ header { height: 16mm; display: flex; justify-content: space-between; align-item
 .yomi::before { content: ''; position: absolute; right: 0.4mm; top: -0.6mm; bottom: -0.6mm; border-right: 0.5mm solid #222; }
 .abox { position: absolute; right: -8.6mm; top: -1mm; width: 8mm; }
 ruby.kaki { ruby-position: over; }
-.wbox { display: inline-block; width: 11mm; height: 11mm; border: 0.4mm solid #333; margin: 0.5mm 0; vertical-align: middle; }
+.wbox { display: inline-block; width: 14mm; height: 14mm; border: 0.4mm solid #333; margin: 0.5mm 0; vertical-align: middle; }
 ruby.kaki rt { font-size: 10pt; color: #333; letter-spacing: 0.1em; }
 .pg { position: absolute; bottom: 8mm; width: 180mm; text-align: center; font-size: 9pt; color: #777; }
 .answers .cols { display: flex; gap: 8mm; margin-top: 6mm; }
