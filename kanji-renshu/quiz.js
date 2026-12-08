@@ -29,22 +29,27 @@ const HEAD = {
 const sec = { yomi: '一', kaki: '二' };
 const count = t => parsed.filter(p => p.type === t).length;
 
-// 1ページに1種類（読み・書き）。上下2段に分けて、上の段から右→左に並べる
-const pages = [];
+// 1ページに1種類（読み・書き）、15問まで。上下2段に分けて、上の段から右→左に並べる
+const PER_PAGE = 15;
 const types = [...new Set(parsed.map(q => q.type))];
-types.forEach((t, pi) => {
-  const list = parsed.filter(q => q.type === t), half = Math.ceil(list.length / 2);
+const chunks = [];
+types.forEach(t => {
+  const list = parsed.filter(q => q.type === t);
+  for (let i = 0; i < list.length; i += PER_PAGE) chunks.push({ t, items: list.slice(i, i + PER_PAGE) });
+});
+const pages = chunks.map(({ t, items }, pi) => {
+  const half = Math.ceil(items.length / 2);
   const col = q => `<div class="q" style="width:${(180 / half).toFixed(2)}mm"><span class="num">${q.no}</span><span class="sent">${q.html}</span></div>`;
-  pages.push(`<section class="page">
+  return `<section class="page">
     <header>
       <div class="title">${esc(title)}</div>
       <div class="meta"><span>&emsp;&emsp;月&emsp;&emsp;日</span><span class="name">なまえ</span><span class="score"><i></i>／${parsed.length}てん</span></div>
     </header>
-    <div class="head">${sec[t]}、${HEAD[t]}<span class="pts">（1もん1てん・${list.length}てん）</span></div>
-    <div class="tier">${list.slice(0, half).map(col).join('')}</div>
-    <div class="tier">${list.slice(half).map(col).join('')}</div>
-    <div class="pg">${pi + 1} / ${types.length}</div>
-  </section>`);
+    <div class="head">${types.length > 1 ? sec[t] + '、' : ''}${HEAD[t]}<span class="pts">（1もん1てん・${count(t)}てん）</span></div>
+    <div class="tier">${items.slice(0, half).map(col).join('')}</div>
+    <div class="tier">${items.slice(half).map(col).join('')}</div>
+    <div class="pg">${pi + 1} / ${chunks.length}</div>
+  </section>`;
 });
 
 const ansRows = t => parsed.filter(q => q.type === t).map(q => `<tr><td class="n">${q.no}</td><td>${esc(q.plain)}</td><td class="a">${esc(q.ans)}</td></tr>`).join('');
