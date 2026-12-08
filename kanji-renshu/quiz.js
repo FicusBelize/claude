@@ -39,7 +39,7 @@ types.forEach(t => {
 });
 const pages = chunks.map(({ t, items }, pi) => {
   const half = Math.ceil(items.length / 2);
-  const col = q => `<div class="q" style="width:${(180 / half).toFixed(2)}mm"><span class="num">${q.no}</span><span class="sent">${q.html}</span></div>`;
+  const col = q => `<div class="q ${q.type}" style="width:${(180 / half).toFixed(2)}mm"><span class="num">${q.no}</span><span class="sent">${q.html}</span></div>`;
   return `<section class="page">
     <header>
       <div class="title">${esc(title)}</div>
@@ -78,6 +78,7 @@ header { height: 16mm; display: flex; justify-content: space-between; align-item
 .head { font-size: 12pt; font-weight: 600; padding: 3mm 0 2mm; }
 .pts { font-weight: 400; font-size: 9.5pt; color: #555; }
 .q { padding: 3mm 8mm 0 0; border-right: 0.2mm dashed #ccc; }
+.q.kaki { padding-right: 2.5mm; }
 .num { display: inline-block; text-combine-upright: all; width: 6mm; height: 6mm; line-height: 6mm; text-align: center;
   font-size: 9.5pt; border: 0.3mm solid #555; border-radius: 50%; margin-bottom: 3mm; }
 .sent { letter-spacing: 0.05em; }
