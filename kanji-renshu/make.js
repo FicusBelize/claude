@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const dir = __dirname;
 const fontCss = process.argv[2];
-const load = f => fs.readFileSync(path.join(dir, f), 'utf8').trim().split('\n')
+const load = f => fs.readFileSync(path.join(dir, 'data', f), 'utf8').trim().split('\n')
   .map((l, i) => { const [k, on, kun, n, set] = l.split('\t'); return { k, on, kun, n, set, no: i + 1 }; });
 const rows = load('grade2.tsv');
 const EASY1 = new Set([...'一二三四五六七八九十人入力口山子女小上下大土千川夕日月火水木']);
@@ -145,8 +145,7 @@ header { height: 13mm; white-space: nowrap; display: flex; justify-content: spac
     fs.writeFileSync(tmp, html(set, list));
     await pg.goto('file://' + tmp, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
-    await pg.pdf({ path: path.join(dir, `漢字練習帖_第${set}回.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
-    await pg.screenshot({ path: path.join(path.dirname(fontCss || dir), `_set${set}.png`), clip: { x: 0, y: 0, width: 794, height: 1123 } });
+    await pg.pdf({ path: path.join(dir, 'プリント', '練習帖', `漢字練習帖_第${set}回.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
     fs.unlinkSync(tmp);
   }
   await browser.close();
