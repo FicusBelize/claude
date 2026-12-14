@@ -35,7 +35,9 @@ const types = [...new Set(parsed.map(q => q.type))];
 const chunks = [];
 types.forEach(t => {
   const list = parsed.filter(q => q.type === t);
-  for (let i = 0; i < list.length; i += PER_PAGE) chunks.push({ t, items: list.slice(i, i + PER_PAGE) });
+  // ページ数は15問ずつで数え、問題はページに均等に分ける（18問なら9問×2ページ）
+  const n = Math.ceil(list.length / PER_PAGE), size = Math.ceil(list.length / n);
+  for (let i = 0; i < list.length; i += size) chunks.push({ t, items: list.slice(i, i + size) });
 });
 const pages = chunks.map(({ t, items }, pi) => {
   const half = Math.ceil(items.length / 2);
