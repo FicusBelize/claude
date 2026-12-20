@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九九のれんしゅう</title>
+<meta name="claude:search" content="小学2年生向けの九九（かけ算）練習プリント。練習したい段と問題の形（ふつう・あなあき）と問題数を選んで、ばらばらの問題を作り、答えを書きこんで「まるつけ」ボタンで採点できる。明るい黄色とオレンジの、丸い文字のプリント風ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2a2310);--card:light-dark(#fffdf5,#1d1a12);--ink:light-dark(#2b2118,#f6efe0);--sub:light-dark(#7a6450,#bfae94);--acc:light-dark(#f2542d,#ff7a52);--ok:light-dark(#1f9e5a,#4fd08a);--line:light-dark(#eadfc8,#3a3426);--chip:light-dark(#fff3c4,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:end;gap:8px 20px;margin-bottom:14px}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.05;margin:0;font-weight:900}
+header p{margin:0;color:var(--ink);opacity:.8}
+.sheet{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.ctl{display:grid;gap:12px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lab{font-weight:700;width:5.5em;flex:none}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;background:var(--chip);border:2px solid transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--acc);color:#fff}
+.chip:has(input:focus-visible),button:focus-visible,.q input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--chip);color:var(--ink)}
+button.main{background:var(--acc);color:#fff}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:2px dashed var(--line);padding-top:14px;margin-bottom:6px;color:var(--sub)}
+.meta b{color:var(--ink)}
+#qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 24px}
+.q{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.q .eq{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.q .n{font-size:14px;color:var(--sub);width:2.2em;flex:none;text-align:end}
+.q input{width:2.6em;font:inherit;font-size:22px;text-align:center;padding:2px 0;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
+.q .m{width:1.4em;font-size:26px;flex:none;text-align:center}
+.q.ok .m{color:var(--ok)}.q.ng .m{color:var(--acc)}
+.q.ng input{border-color:var(--acc)}
+.q .fix{font-size:16px;color:var(--acc)}
+#res{margin-top:18px;font-size:22px;font-weight:900;min-height:1.5em}
+.tbl{margin-top:22px}
+.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;font-variant-numeric:tabular-nums}
+.grid div{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:15px}
+.grid b{display:block;font-size:16px}
+@media print{body{background:#fff}.ctl,.tbl,button,#res{display:none}.sheet{box-shadow:none}}
+@media(prefers-reduced-motion:no-preference){.q .m{transition:transform .2s}.q.ok .m{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>九九のれんしゅう</h1>
+<p>だんをえらんで、もんだいをつくろう！</p>
+</header>
+<section class="sheet">
+<div class="ctl">
+<div class="row" id="dans"><span class="lab">だん</span></div>
+<div class="row"><span class="lab">かたち</span>
+<label class="chip"><input type="radio" name="kind" value="std" id="k1" checked>2×3＝□</label>
+<label class="chip"><input type="radio" name="kind" value="hole" id="k2">あなあき □×3＝6</label>
+<label class="chip"><input type="radio" name="kind" value="mix" id="k3">まぜる</label>
+</div>
+<div class="row"><span class="lab">もんだい数</span>
+<label class="chip"><input type="radio" name="cnt" value="10" id="c1">10</label>
+<label class="chip"><input type="radio" name="cnt" value="20" id="c2" checked>20</label>
+<label class="chip"><input type="radio" name="cnt" value="40" id="c3">40</label>
+</div>
+<div class="row"><button class="main" id="make">もんだいをつくる</button><button id="all">ぜんぶのだん</button></div>
+</div>
+<div class="meta"><span>なまえ（　　　　　　　　）</span><span id="info"></span></div>
+<ol id="qs"></ol>
+<div class="row" style="margin-top:18px"><button class="main" id="check">まるつけ</button><button id="show">こたえを見る</button><button id="clear">けして もういちど</button></div>
+<div id="res" aria-live="polite"></div>
+<details class="tbl"><summary>九九のひょう（こまったら見てね）</summary><div class="grid" id="grid"></div></details>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const hot=window.claude?.hot;
+let S={dans:[2,3,4,5],kind:'std',cnt:20,probs:[],ans:[],checked:false};
+
+$('dans').insertAdjacentHTML('beforeend',[1,2,3,4,5,6,7,8,9].map(d=>`<label class="chip"><input type="checkbox" id="d${d}" value="${d}">${d}</label>`).join(''));
+$('grid').innerHTML=[1,2,3,4,5,6,7,8,9].map(a=>`<div><b>${a}のだん</b>${[1,2,3,4,5,6,7,8,9].map(b=>`${a}×${b}＝${a*b}`).join('<br>')}</div>`).join('');
+
+function readCtl(){
+  S.dans=[1,2,3,4,5,6,7,8,9].filter(d=>$('d'+d).checked);
+  S.kind=document.querySelector('input[name=kind]:checked').value;
+  S.cnt=+document.querySelector('input[name=cnt]:checked').value;
+}
+function writeCtl(){
+  [1,2,3,4,5,6,7,8,9].forEach(d=>$('d'+d).checked=S.dans.includes(d));
+  document.querySelector(`input[name=kind][value=${S.kind}]`).checked=true;
+  document.querySelector(`input[name=cnt][value="${S.cnt}"]`).checked=true;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function make(){
+  readCtl();
+  if(!S.dans.length){$('res').textContent='だんを1つ以上えらんでね';return}
+  let pool=[];
+  S.dans.forEach(a=>{for(let b=1;b<=9;b++)pool.push([a,b])});
+  let list=[];
+  while(list.length<S.cnt){const p=shuffle(pool.slice());for(let i=1;i<p.length;i++)if(p[i][0]===p[i-1][0]&&p[i][1]===p[i-1][1])[p[i],p[0]]=[p[0],p[i]];list=list.concat(p)}
+  S.probs=list.slice(0,S.cnt).map(([a,b])=>{
+    const k=S.kind==='mix'?['std','holeA','holeB'][Math.random()*3|0]:S.kind==='hole'?(Math.random()<.5?'holeA':'holeB'):'std';
+    return{a,b,k};
+  });
+  S.ans=S.probs.map(()=> '');S.checked=false;
+  render();save();
+}
+const box=i=>`<input inputmode="numeric" maxlength="2" id="a${i}" aria-label="${i+1}ばんのこたえ" value="${S.ans[i]}">`;
+function correct(p){return p.k==='std'?p.a*p.b:p.k==='holeA'?p.a:p.b}
+function render(){
+  $('qs').innerHTML=S.probs.map((p,i)=>{
+    const body=p.k==='std'?`${p.a}×${p.b}＝${box(i)}`:p.k==='holeA'?`${box(i)}×${p.b}＝${p.a*p.b}`:`${p.a}×${box(i)}＝${p.a*p.b}`;
+    return`<li class="q" id="q${i}"><span class="n">${i+1}</span><span class="eq">${body}</span><span class="m"></span></li>`;
+  }).join('');
+  $('info').innerHTML=`<b>${S.dans.join('・')}</b> のだん　${S.probs.length}もん`;
+  $('res').textContent='';
+  if(S.checked)check(false);
+}
+function check(showFix){
+  let ok=0;
+  S.probs.forEach((p,i)=>{
+    const li=$('q'+i),v=$('a'+i).value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+    const good=v!==''&&+v===correct(p);
+    li.classList.toggle('ok',good);li.classList.toggle('ng',!good);
+    li.querySelector('.m').textContent=good?'○':'✓';
+    li.querySelector('.fix')?.remove();
+    if(!good&&showFix)li.insertAdjacentHTML('beforeend',`<span class="fix">${correct(p)}</span>`);
+    if(good)ok++;
+  });
+  const n=S.probs.length;
+  $('res').textContent=ok===n?`ぜんぶ正かい！ ${ok}/${n} すごい！`:`${ok}/${n} もん正かい。✓のもんだいを もういちど やってみよう`;
+  S.checked=true;save();
+}
+function save(){hot?.snapshot(()=>S)}
+
+$('make').onclick=make;
+$('all').onclick=()=>{[1,2,3,4,5,6,7,8,9].forEach(d=>$('d'+d).checked=true)};
+$('check').onclick=()=>check(false);
+$('show').onclick=()=>check(true);
+$('clear').onclick=()=>{S.ans=S.probs.map(()=>'');S.checked=false;render();save()};
+$('qs').addEventListener('input',e=>{const i=+e.target.id.slice(1);S.ans[i]=e.target.value;save()});
+$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'){const i=+e.target.id.slice(1),n=$('a'+(i+1));n?n.focus():$('check').focus()}});
+
+function start(d){
+  if(d&&d.probs&&d.probs.length){S=Object.assign(S,d);writeCtl();render()}
+  else{writeCtl();make()}
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
